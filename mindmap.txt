@@ -1,0 +1,39 @@
+Theatre:- id, name, screens [Map<id, screen>]
+Screen:- id, seats [Map<id, seat>]
+Seat:- id, price, getType()
+RegularSeat: getType()
+PremiumSeat: getType()
+Show: id, move, start, end, theatre, screen
+Movie: id, title, durationMin
+
+
+BookingRepo
+- bookingDB
+- save(booking) : void
+- get(id): booking
+
+BookingService
+- bookingRepo
+- lockProvider
++ createBooking(Userid, show, seats): booking
++ confirmBooking(booking, paymentType): void
+
+LockProvider<interface>
++ tryLock(key, userId, TTL): boolean
++ unlock(key): void
++ isLockExpired(key): boolean
++ isLockedBy(key, userId): boolean
+
+InMemoryLockProvider
+RedisLockProvider
+
+PaymentStrategyFactory
++ getStrategy(paymentType): PaymentStrategy
+
+PaymentStrategy<interface>
++ pay(booking): boolean
+
+CardPayment
+UPI Payment
+
+

@@ -1,0 +1,21 @@
+Extensible:-
+1) What type of seats available?
+    - Regular and Recliner (in future, we can have PREMIUM, VIP, etc)
+2) What payment methods are supported in our system?
+    - UPI and CARD Payment methods are supported but we should be able to add more in future.
+
+Dynamic
+1) We can add theatre in our system.
+2) We can add the screen in the theatre.
+3) We can add the seat in the screen.
+4) We can add the movie in the system.
+5) We can create shows in the system.
+6) Users should be able to search the move by name and get the shows for that movie.
+
+High Traffic/ Concurrency
+1) Should we make the system thread safe?
+- Yes, if two users try booking the same seats concurrently, only one should succeed.
+
+2) Should failed payments or expired locks free the seat for others to book immediately?
+- Yes (expired locks release automatically)
+
